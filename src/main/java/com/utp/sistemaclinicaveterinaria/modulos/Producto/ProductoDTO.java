@@ -1,0 +1,60 @@
+package com.utp.sistemaclinicaveterinaria.modulos.Producto;
+import java.time.*;
+import java.math.BigDecimal;
+import java.util.List;
+public interface ProductoDTO {
+    record Request(
+                 String nombre,
+                 Integer idCategoria,
+                 LocalDate fechaFabricacion,
+                 LocalDate fechaVencimiento,
+                 String lote,
+                 Boolean estado,
+                 Integer cantidadIngreso,
+                 BigDecimal precioCompra,
+                 String concentracion,
+                 BigDecimal precioVenta,
+                 Boolean requiereReceta,
+                 String proveedor,
+                 Integer idPresentacion,
+                 Integer cantidadMinima,
+                 Integer idEmpleadoAsociado,
+                 Boolean requiereInventario,
+                 String notas
+    ) {}
+    record Response(
+                 Integer idProducto,
+                 String nombre,
+                 Integer idCategoria,
+                 LocalDate fechaFabricacion,
+                 LocalDate fechaVencimiento,
+                 String lote,
+                 LocalDateTime fechaCreacion,
+                 LocalDateTime fechaModificacion,
+                 LocalDateTime fechaEliminacion,
+                 Boolean estado,
+                 Integer cantidadIngreso,
+                 BigDecimal precioCompra,
+                 String concentracion,
+                 BigDecimal precioVenta,
+                 Boolean requiereReceta,
+                 String proveedor,
+                 Integer idPresentacion,
+                 Integer cantidadMinima,
+                 Integer idEmpleadoAsociado,
+                 Boolean requiereInventario,
+                 String notas,
+                 Integer idEmpleadoCreador,
+                 Integer idEmpleadoModificador,
+                 Integer idEmpleadoEliminador
+    ) {}
+    record ListItem(
+                 Integer idProducto,
+                 String nombre,
+                 String lote,
+                 String concentracion,
+                 LocalDateTime fechaCreacion,
+                 Boolean estado
+    ) {}
+    record ListResponse(List<ListItem> items) {}
+}

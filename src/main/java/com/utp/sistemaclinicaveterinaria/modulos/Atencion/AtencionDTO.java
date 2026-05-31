@@ -1,0 +1,43 @@
+package com.utp.sistemaclinicaveterinaria.modulos.Atencion;
+import java.time.*;
+import java.math.BigDecimal;
+import java.util.List;
+public interface AtencionDTO {
+    record Request(
+                 Integer idCitaProgramada,
+                 Integer idTriaje,
+                 Integer idAsociado,
+                 LocalDate fechaAtencion,
+                 LocalTime horaInicio,
+                 LocalTime horaFin,
+                 String observacion,
+                 Integer idEstadoSalida,
+                 Integer idEstadoAtencion,
+                 Integer idMascota
+    ) {}
+    record Response(
+                 Integer idAtencion,
+                 Integer idCitaProgramada,
+                 Integer idTriaje,
+                 Integer idAsociado,
+                 LocalDate fechaAtencion,
+                 LocalTime horaInicio,
+                 LocalTime horaFin,
+                 String observacion,
+                 Integer idEstadoSalida,
+                 LocalDateTime fechaCreacion,
+                 LocalDateTime fechaModificacion,
+                 LocalDateTime fechaEliminacion,
+                 Integer idEstadoAtencion,
+                 Integer idMascota,
+                 Integer idEmpleadoCreador,
+                 Integer idEmpleadoModificador,
+                 Integer idEmpleadoEliminador
+    ) {}
+    record ListItem(
+                 Integer idAtencion,
+                 String observacion,
+                 LocalDateTime fechaCreacion
+    ) {}
+    record ListResponse(List<ListItem> items) {}
+}

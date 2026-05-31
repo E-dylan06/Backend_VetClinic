@@ -1,0 +1,57 @@
+package com.utp.sistemaclinicaveterinaria.modulos.Venta;
+import java.time.*;
+import java.math.BigDecimal;
+import java.util.List;
+public interface VentaDTO {
+    record Request(
+                 String codigoVenta,
+                 Integer idAtencion,
+                 Integer idCita,
+                 Integer idDueno,
+                 String tipoComprobante,
+                 LocalDateTime fechaVenta,
+                 BigDecimal subTotal,
+                 BigDecimal descuento,
+                 BigDecimal igv,
+                 BigDecimal total,
+                 BigDecimal montoPagado,
+                 Integer estadoVenta,
+                 Integer idMetodoPago,
+                 Integer idEmpleadoAsociado,
+                 String dniComprador,
+                 String nombreComprador
+    ) {}
+    record Response(
+                 Integer idVenta,
+                 String codigoVenta,
+                 Integer idAtencion,
+                 Integer idCita,
+                 Integer idDueno,
+                 String tipoComprobante,
+                 LocalDateTime fechaVenta,
+                 BigDecimal subTotal,
+                 BigDecimal descuento,
+                 BigDecimal igv,
+                 BigDecimal total,
+                 BigDecimal montoPagado,
+                 Integer estadoVenta,
+                 Integer idMetodoPago,
+                 Integer idEmpleadoAsociado,
+                 LocalDateTime fechaCreacion,
+                 LocalDateTime fechaModificacion,
+                 LocalDateTime fechaEliminacion,
+                 Integer idEmpleadoCreador,
+                 Integer idEmpleadoModificador,
+                 Integer idEmpleadoEliminador,
+                 String dniComprador,
+                 String nombreComprador
+    ) {}
+    record ListItem(
+                 Integer idVenta,
+                 String codigoVenta,
+                 String tipoComprobante,
+                 String dniComprador,
+                 LocalDateTime fechaCreacion
+    ) {}
+    record ListResponse(List<ListItem> items) {}
+}
